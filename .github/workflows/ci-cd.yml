@@ -1,0 +1,27 @@
+name: CI/CD Build and Deploy (Self-hosted)
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-deploy:
+    name: Build and deploy to local
+    runs-on: [self-hosted, local]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Build with Maven
+        run: mvn -B package --file pom.xml
+
+      - name: Deploy to local (run deploy script)
+        run: |
+          chmod +x deploy/run.sh || true
+          ./deploy/run.sh

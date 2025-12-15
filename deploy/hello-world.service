@@ -1,0 +1,15 @@
+[Unit]
+Description=HelloWorld Java App
+After=network.target
+
+[Service]
+User=youruser
+WorkingDirectory=/path/to/checkout
+ExecStart=/usr/bin/java -jar /path/to/checkout/target/hello-world-1.0-SNAPSHOT.jar
+SuccessExitStatus=143
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+
+# Edit `User` and paths before enabling. This is an example systemd unit file.
